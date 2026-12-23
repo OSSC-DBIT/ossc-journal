@@ -31,15 +31,58 @@ docker compose up --build                          # http://localhost:8099
 
 Serve over HTTP rather than opening the files directly. The production site is the generated `dist/` folder.
 
-## Add a post
+## Write a post
 
-Drop a Markdown file in `posts/`, add one entry to the `POSTS` array in `assets/js/config.js`, and add a cover image. Full guide: **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+Anyone can contribute a post through a pull request. It is three steps and needs no build tools.
 
-Validate before pushing:
+**1. Write the article.** Create a Markdown file in `posts/`, named with a URL-friendly slug:
+
+```
+posts/my-first-post.md
+```
+
+Write normal Markdown: headings, lists, code blocks, images, tables. One house rule: **no em dashes or en dashes** (use a comma, parentheses or a colon instead). A lone image on its own line becomes a captioned figure automatically.
+
+**2. Register it.** Add one entry to the `POSTS` array in `assets/js/config.js`. The `slug` must match the filename (without `.md`):
+
+```js
+const POSTS = [
+  {
+    slug: "my-first-post",              // = posts/my-first-post.md
+    title: "My first post",
+    date: "2026-12-23",                 // YYYY-MM-DD
+    author: "OSSC Core Team",           // an AUTHORS key, or just your name
+    tags: ["guide", "git"],
+    excerpt: "One or two lines shown on the home page card.",
+    read: 5,                            // optional, minutes
+    cover: "assets/img/covers/my-first-post.svg",
+  },
+  // ...existing posts
+];
+```
+
+If you are a new author, add yourself to the `AUTHORS` registry in the same file so your byline links to your profile and can show an avatar:
+
+```js
+const AUTHORS = {
+  "your-key": {
+    name: "Your Name",
+    url: "https://github.com/yourhandle",   // optional: byline links here
+    avatar: "https://github.com/yourhandle.png", // optional: a URL or local path
+  },
+};
+```
+
+Then reference it from your post with `author: "your-key"`. If you give no avatar, the byline simply shows no picture. That is fine.
+
+**3. Preview, validate, and open a pull request.**
 
 ```bash
-node scripts/check.mjs
+node scripts/check.mjs                # must pass: checks fields, links, house style
+python3 -m http.server 8000           # then open http://localhost:8000 to preview
 ```
+
+Commit on a branch and open a pull request. CI validates it and a maintainer reviews it before it goes live. Full walkthrough: **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
 ## Deploy
 
