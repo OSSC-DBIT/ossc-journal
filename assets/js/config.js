@@ -48,6 +48,18 @@ const AUTHORS = {
     avatar: "assets/img/logo.png",
   },
 
+  "Mithun Gowda B": {
+    name: "Mithun Gowda B",
+    url: "https://github.com/mithun50",
+    avatar: "https://github.com/mithun50.png",
+  },
+
+  "Pavan Gowda S K": {
+    name: "Pavan Gowda S K",
+    url: "https://github.com/PavanGowda1906",
+    avatar: "https://github.com/PavanGowda1906.png",
+  },
+
   // Example of a real contributor (copy this shape for new authors):
   // "jane": {
   //   name: "Jane Doe",
@@ -83,6 +95,17 @@ function authorOf(post) {
    cover     : cover image path (16:9 recommended)
 */
 const POSTS = [
+  {
+    slug: "routinoq-ossc-router",
+    title: "routinoq: We Built a Wi-Fi Router in Rust on the Arduino UNO Q",
+    date: "2026-12-23",
+    author: "Mithun Gowda B",
+    tags: ["project", "rust", "networking", "community"],
+    excerpt:
+      "Our club had internet but no router. So two of us built one: a tiny Arduino board, plugged into our server, that turns its wired connection into Wi-Fi for everyone. Written in Rust, watched over by a Telegram bot.",
+    read: 5,
+    cover: "assets/img/covers/routinoq.svg",
+  },
   {
     slug: "welcome-to-ossc",
     title: "Introducing the OSSC Journal",
