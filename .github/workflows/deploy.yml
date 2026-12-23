@@ -1,0 +1,46 @@
+name: Deploy
+
+# Runs on the club's SELF-HOSTED runner (on the server) and (re)builds and
+# restarts the Docker container that serves the blog on localhost:8080.
+# Cloudflare Tunnel then exposes that port at the public subdomain.
+#
+# Only runs on push to main (post-merge) and manual dispatch, never on pull
+# requests, so untrusted PR code is never executed on the server.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & serve on server
+    # Label your self-hosted runner with these when you register it.
+    runs-on: [self-hosted, ossc-server]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build and (re)start the container
+        run: docker compose up -d --build --remove-orphans
+
+      - name: Prune dangling images
+        run: docker image prune -f
+
+      - name: Health check
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS http://localhost:8080/ >/dev/null; then
+              echo "Blog is up on http://localhost:8080/"
+              exit 0
+            fi
+            echo "waiting for container... ($i)"; sleep 3
+          done
+          echo "Health check failed"; docker compose logs --tail=50; exit 1

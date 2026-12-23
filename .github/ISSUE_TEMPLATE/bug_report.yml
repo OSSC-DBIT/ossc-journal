@@ -1,0 +1,30 @@
+name: Bug report
+description: Something on the site looks wrong or does not work
+title: "[Bug] <short description>"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See ...
+  - type: input
+    id: where
+    attributes:
+      label: Device / browser
+      placeholder: iPhone 13, Safari  /  Windows, Chrome
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or console errors
+      description: Drag images here, or paste any errors from the browser console.

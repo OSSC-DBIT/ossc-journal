@@ -1,0 +1,41 @@
+name: CI
+
+# Runs on GitHub-hosted runners for every push and pull request.
+# Safe to run on untrusted PRs: it only validates and builds, never deploys.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate content
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Content & integrity checks
+        run: node scripts/check.mjs
+      - name: HTML validation
+        run: npx --yes html-validate index.html post.html 404.html
+        continue-on-error: true
+
+  docker:
+    name: Build Docker image
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (no push)
+        run: docker build -t ossc-dbit-blog:ci .

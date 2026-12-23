@@ -1,0 +1,48 @@
+name: Propose a blog post
+description: Pitch a post you want to write for the OSSC Journal
+title: "[Post] <your working title>"
+labels: ["post", "proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Want to write for the Journal? Pitch it here. You do not need a full draft yet.
+  - type: input
+    id: title
+    attributes:
+      label: Working title
+      placeholder: How we built the placement platform
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of post
+      options:
+        - Announcement
+        - Project deep-dive
+        - Engineering note / guide
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What will it cover?
+      description: A few bullet points on the key ideas or sections.
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author name (and a profile link, if you want it on your byline)
+      placeholder: Jane Doe, https://github.com/janedoe
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you submit
+      options:
+        - label: I have read the CONTRIBUTING guide
+          required: true
+        - label: I will follow the house style (no em or en dashes)
+          required: true

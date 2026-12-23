@@ -1,0 +1,8 @@
+services:
+  blog:
+    build: .
+    image: ossc-dbit-blog:latest
+    container_name: ossc-blog
+    ports:
+      - "8080:80"
+    restart: unless-stopped

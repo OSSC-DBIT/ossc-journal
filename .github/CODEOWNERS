@@ -1,0 +1,16 @@
+# Code owners for the OSSC Journal.
+# Owners are automatically requested for review on matching pull requests.
+# Branch protection also requires a code-owner review before merge.
+#
+# Replace the team below with your real reviewers team or usernames, e.g.:
+#   *   @OSSC-DBIT/maintainers
+#   *   @alice @bob
+#
+# The team must exist in the OSSC-DBIT org and have write access to this repo.
+
+*                 @OSSC-DBIT/maintainers
+
+# Guard the build, deploy and governance files more tightly if you like:
+# /.github/        @OSSC-DBIT/maintainers
+# /scripts/        @OSSC-DBIT/maintainers
+# /Dockerfile      @OSSC-DBIT/maintainers

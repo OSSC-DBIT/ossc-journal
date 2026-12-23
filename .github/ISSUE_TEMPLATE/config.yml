@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Join the club
+    url: https://ossc-dbit.org.in
+    about: New to OSSC? Start here.
+  - name: GitHub organization
+    url: https://github.com/OSSC-DBIT
+    about: Browse our projects and pick up a good first issue.
+  - name: LinkedIn
+    url: https://www.linkedin.com/company/ossc-dbit/
+    about: Follow announcements from OSSC-DBIT.
