@@ -16,6 +16,10 @@ const SITE = {
     "Essays, tutorials and project notes from the OpenSource Students Club at Don Bosco Institute of Technology, Bengaluru.",
   college: "Don Bosco Institute of Technology, Bengaluru",
   url: "https://ossc-dbit.org.in",
+  // Where THIS blog is published. Used for canonical URLs, sitemap, feed and
+  // structured data by the SEO build (scripts/generate.mjs). Change it if the
+  // blog moves to a different subdomain.
+  base: "https://blog.ossc-dbit.org.in",
   avatar: "assets/img/logo.png",
   ogImage: "assets/img/og-default.svg",
   socials: {

@@ -14,6 +14,14 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 The site loads posts with `fetch()`, so it must be served over HTTP. Opening the HTML files directly from disk will not work.
 
+To preview exactly what ships (the pre-rendered, SEO-optimised static build), run the generator and serve `dist/`:
+
+```bash
+node scripts/generate.mjs && (cd dist && python3 -m http.server 8000)
+```
+
+This step runs automatically in CI and in the Docker image, so you only need it to preview locally.
+
 ## Adding a post in three steps
 
 1. **Write the body** in a new Markdown file under `posts/`, named with a URL-friendly slug:

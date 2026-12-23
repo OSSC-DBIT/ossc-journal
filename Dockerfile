@@ -1,17 +1,17 @@
-# OSSC-DBIT Blog : static site served by nginx
-FROM nginx:1.27-alpine
+# OSSC-DBIT Journal : SEO build (Node) then static serve (nginx)
 
-# Drop the default nginx config and use ours
+# --- stage 1: pre-render the static, crawlable site into /src/dist ---
+FROM node:20-alpine AS build
+WORKDIR /src
+COPY . .
+RUN node scripts/generate.mjs
+
+# --- stage 2: serve dist/ with nginx ---
+FROM nginx:1.27-alpine
 RUN rm /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d/ossc-blog.conf
-
-# Copy the static site into the web root
-COPY index.html post.html 404.html /usr/share/nginx/html/
-COPY assets /usr/share/nginx/html/assets
-COPY posts /usr/share/nginx/html/posts
+COPY --from=build /src/dist /usr/share/nginx/html
 
 EXPOSE 80
-
-# Simple healthcheck
 HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
   CMD wget -qO- http://localhost/ >/dev/null 2>&1 || exit 1
