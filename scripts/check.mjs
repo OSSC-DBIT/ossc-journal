@@ -31,7 +31,7 @@ function walk(dir, exts) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     const r = rel(full);
-    if (/(^|\/)(\.git|node_modules)(\/|$)/.test(r)) continue;
+    if (/(^|\/)(\.git|node_modules|dist)(\/|$)/.test(r)) continue;
     if (r.includes("assets/js/vendor")) continue;
     if (entry.isDirectory()) out.push(...walk(full, exts));
     else if (exts.some((e) => entry.name.endsWith(e))) out.push(full);

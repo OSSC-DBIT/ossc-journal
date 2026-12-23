@@ -2,7 +2,7 @@
 
 The official blog of the **OpenSource Students Club (OSSC)**, Don Bosco Institute of Technology, Bengaluru.
 
-A premium, mobile-first, **no-build** static site. Posts are written in Markdown and rendered in the browser. No framework and no toolchain: just HTML, CSS and a little vanilla JavaScript, with the Markdown and syntax-highlighting libraries vendored locally so there are no runtime dependencies.
+A premium, mobile-first editorial site. Posts are written in Markdown; a tiny Node step pre-renders them into fully static, crawlable HTML for search and answer engines. No framework: just HTML, CSS and a little vanilla JavaScript, with the Markdown and syntax-highlighting libraries vendored locally so there are no runtime dependencies.
 
 > Build. Break. Contribute.
 
@@ -11,21 +11,25 @@ A premium, mobile-first, **no-build** static site. Posts are written in Markdown
 - Editorial design with a featured post, cover art, reading time, table of contents, reading-progress bar and previous/next navigation.
 - Fully responsive and mobile-first; respects reduced-motion.
 - Markdown posts with syntax highlighting and automatic figure captions.
+- **SEO + AEO:** every post is pre-rendered to static HTML with canonical URLs, Open Graph/Twitter tags and JSON-LD structured data, plus `sitemap.xml`, `robots.txt`, an RSS `feed.xml`, and `llms.txt` / `llms-full.txt` for answer engines (ChatGPT, Perplexity, Google AI Overviews).
 - Social links to GitHub, LinkedIn and Instagram.
 - CI pipeline that validates content, builds the Docker image and deploys.
 - Self-host with Docker, or publish to GitHub Pages.
 
 ## Run it locally
 
-The site loads posts with `fetch()`, so serve it over HTTP (do not open the files directly).
-
 ```bash
-# option A: zero install
-python3 -m http.server 8000      # http://localhost:8000
+# A. Quick preview (client-rendered, no build step)
+python3 -m http.server 8000                        # http://localhost:8000
 
-# option B: Docker
-docker compose up --build        # http://localhost:8099
+# B. Production build (pre-rendered + SEO files, matches what ships)
+node scripts/generate.mjs && (cd dist && python3 -m http.server 8000)
+
+# C. Docker (runs the build, serves with nginx)
+docker compose up --build                          # http://localhost:8099
 ```
+
+Serve over HTTP rather than opening the files directly. The production site is the generated `dist/` folder.
 
 ## Add a post
 
@@ -45,6 +49,17 @@ Production runs on the **club server**: a self-hosted GitHub Actions runner buil
 - `.github/workflows/deploy.yml` deploys on push to `main` using the self-hosted runner.
 
 Manual run on any server: `docker compose up -d --build` serves on port `8099`. You can also copy the folder into any static web root (the included `nginx.conf` sets MIME types and the branded 404), or publish the static files to GitHub Pages (`.nojekyll` is included).
+
+## SEO & AEO
+
+`scripts/generate.mjs` turns the Markdown + manifest into a static `dist/` that search engines and answer engines can read without running JavaScript:
+
+- One static HTML page per post, with `<title>`, meta description, **canonical URL**, Open Graph + Twitter cards, and **JSON-LD** (`BlogPosting`, `BreadcrumbList`, `Organization`, `WebSite`, `Blog`).
+- `sitemap.xml`, `robots.txt` (welcomes GPTBot, ClaudeBot, PerplexityBot, Google-Extended and friends), and an RSS `feed.xml` with full content.
+- `llms.txt` and `llms-full.txt` ([llmstxt.org](https://llmstxt.org)) so answer engines can ingest the blog cleanly.
+- A `site.webmanifest` for installability.
+
+Set the blog's public URL in `SITE.base` (`assets/js/config.js`); everything above is derived from it. The build runs automatically in CI and in the Docker image.
 
 ## Documentation
 

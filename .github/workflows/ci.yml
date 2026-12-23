@@ -27,8 +27,10 @@ jobs:
           node-version: 20
       - name: Content & integrity checks
         run: node scripts/check.mjs
+      - name: SEO build (pre-render static site)
+        run: node scripts/generate.mjs && test -f dist/index.html && test -f dist/sitemap.xml
       - name: HTML validation
-        run: npx --yes html-validate index.html post.html 404.html
+        run: npx --yes html-validate "dist/*.html"
         continue-on-error: true
 
   docker:
