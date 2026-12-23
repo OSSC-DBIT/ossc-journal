@@ -65,6 +65,7 @@ Set the blog's public URL in `SITE.base` (`assets/js/config.js`); everything abo
 
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** how to write and publish a post.
 - **[STRUCTURE.md](STRUCTURE.md)** how the project is laid out and how pages render.
+- **[AGENTS.md](AGENTS.md)** quick orientation for AI coding agents and contributors: layout, commands, and the hard rules.
 - **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** how we treat each other.
 
 ## Customising the look
