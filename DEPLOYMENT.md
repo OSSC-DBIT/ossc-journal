@@ -1,10 +1,10 @@
 # Deployment
 
-How the OSSC Journal is deployed: a **self-hosted GitHub Actions runner** on the club server builds and runs the site in Docker on `localhost:8080`, and **Cloudflare Tunnel** exposes it at a subdomain of `ossc-dbit.org.in`. No ports need to be opened on the server.
+How the OSSC Journal is deployed: a **self-hosted GitHub Actions runner** on the club server builds and runs the site in Docker on `localhost:8099`, and **Cloudflare Tunnel** exposes it at a subdomain of `ossc-dbit.org.in`. No ports need to be opened on the server.
 
 ```
 push to main ─▶ GitHub Actions (self-hosted runner on server)
-                   └─ docker compose up -d --build  ─▶  container :8080
+                   └─ docker compose up -d --build  ─▶  container :8099
                                                            ▲
                         Cloudflare Tunnel (cloudflared) ───┘  ─▶  https://blog.ossc-dbit.org.in
 ```
@@ -54,14 +54,14 @@ sudo ./svc.sh start
 Push to `main` (or run the **Deploy** workflow manually from the Actions tab). The runner will:
 
 1. check out the repo,
-2. `docker compose up -d --build` (container `ossc-blog` listening on `:8080`),
-3. prune old images and health-check `http://localhost:8080/`.
+2. `docker compose up -d --build` (container `ossc-blog` listening on `:8099`),
+3. prune old images and health-check `http://localhost:8099/`.
 
 Confirm on the server:
 
 ```bash
 docker ps
-curl -I http://localhost:8080/
+curl -I http://localhost:8099/
 ```
 
 ## 4. Cloudflare Tunnel
@@ -84,7 +84,7 @@ credentials-file: /home/<user>/.cloudflared/<TUNNEL-UUID>.json
 
 ingress:
   - hostname: blog.ossc-dbit.org.in
-    service: http://localhost:8080
+    service: http://localhost:8099
   - service: http_status:404
 ```
 

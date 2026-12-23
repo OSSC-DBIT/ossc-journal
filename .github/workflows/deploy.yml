@@ -1,7 +1,7 @@
 name: Deploy
 
 # Runs on the club's SELF-HOSTED runner (on the server) and (re)builds and
-# restarts the Docker container that serves the blog on localhost:8080.
+# restarts the Docker container that serves the blog on localhost:8099.
 # Cloudflare Tunnel then exposes that port at the public subdomain.
 #
 # Only runs on push to main (post-merge) and manual dispatch, never on pull
@@ -37,8 +37,8 @@ jobs:
       - name: Health check
         run: |
           for i in 1 2 3 4 5 6; do
-            if curl -fsS http://localhost:8080/ >/dev/null; then
-              echo "Blog is up on http://localhost:8080/"
+            if curl -fsS http://localhost:8099/ >/dev/null; then
+              echo "Blog is up on http://localhost:8099/"
               exit 0
             fi
             echo "waiting for container... ($i)"; sleep 3
