@@ -24,7 +24,7 @@ The site loads posts with `fetch()`, so serve it over HTTP (do not open the file
 python3 -m http.server 8000      # http://localhost:8000
 
 # option B: Docker
-docker compose up --build        # http://localhost:8080
+docker compose up --build        # http://localhost:8099
 ```
 
 ## Add a post
@@ -44,7 +44,7 @@ Production runs on the **club server**: a self-hosted GitHub Actions runner buil
 - `.github/workflows/ci.yml` validates and builds on every push and pull request (GitHub-hosted).
 - `.github/workflows/deploy.yml` deploys on push to `main` using the self-hosted runner.
 
-Manual run on any server: `docker compose up -d --build` serves on port `8080`. You can also copy the folder into any static web root (the included `nginx.conf` sets MIME types and the branded 404), or publish the static files to GitHub Pages (`.nojekyll` is included).
+Manual run on any server: `docker compose up -d --build` serves on port `8099`. You can also copy the folder into any static web root (the included `nginx.conf` sets MIME types and the branded 404), or publish the static files to GitHub Pages (`.nojekyll` is included).
 
 ## Documentation
 

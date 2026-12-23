@@ -44,7 +44,7 @@ How the OSSC Journal is put together. It is a **no-build static site**: plain HT
 │   └── ISSUE_TEMPLATE/     New-post, bug report, contact links
 │
 ├── Dockerfile              nginx image for self-hosting
-├── docker-compose.yml      One-command run on port 8080
+├── docker-compose.yml      One-command run on port 8099
 ├── nginx.conf              MIME types, caching, 404 wiring
 │
 ├── README.md               Run, deploy, license
@@ -82,5 +82,5 @@ All visual tokens live as CSS custom properties at the top of `assets/css/style.
 
 ## Where things get published
 
-- **Self-hosted:** build the Docker image (`docker compose up -d --build`) and put your reverse proxy in front of port `8080`, or copy the folder into any web root.
+- **Self-hosted:** build the Docker image (`docker compose up -d --build`) and put your reverse proxy in front of port `8099`, or copy the folder into any web root.
 - **GitHub Pages:** pushing to `main` runs `ci.yml`, which validates, builds the image, and deploys the static files to Pages.
