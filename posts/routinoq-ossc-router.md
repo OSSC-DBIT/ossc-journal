@@ -43,3 +43,7 @@ routinoq is open source. We built it for our own club, to solve our own very rea
 - Built by: [Mithun Gowda B](https://github.com/mithun50) and [Pavan Gowda S K](https://github.com/PavanGowda1906), two core members of the OpenSource Students Club, DBIT.
 
 It started as a cable, a tiny board, and a question: could we turn our server's internet into Wi-Fi ourselves? It turns out we could. Build. Break. Contribute.
+
+## Acknowledgements
+
+We are sincerely grateful to [Dr. Dheeraj D](https://github.com/dijju), Convener of OSSC, and [Mr. Bharath A](https://github.com/Bharatha375), Faculty Coordinator of OSSC, for their immersive guidance and constant support throughout this project. Thank you for backing us and helping us bring routinoq to life.
