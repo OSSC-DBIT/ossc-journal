@@ -25,7 +25,7 @@ So that is seven of us on Linux as a daily driver, an eighth running it in a VM,
 
 Here is the part we are proud of. Even though we scattered across Fedora, Kali, Arch and Omarchy, our desktops all look and feel like the same machine. That is on purpose.
 
-Every one of us runs **Hyprland**, a modern tiling window manager, on top of the **Caelestia** shell. The whole setup, the configuration, the keybindings, the look, the little quality-of-life tools, is kept in one shared, open-source repository that I built and maintain:
+Every one of us on Linux runs **Hyprland**, a modern tiling window manager, on top of the **Caelestia** shell. The whole setup, the configuration, the keybindings, the look, the little quality-of-life tools, is kept in one shared, open-source repository that I built and maintain:
 
 [**github.com/mithun50/fedora-hyprland-dotfiles**](https://github.com/mithun50/fedora-hyprland-dotfiles)
 
