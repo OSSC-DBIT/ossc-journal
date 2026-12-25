@@ -17,7 +17,7 @@ Out of our ten core members, this is where everyone landed:
 - **1 on Arch** (the KDE flavour), for the person who enjoys building things up from the base.
 - **1 on Omarchy**, a beautifully opinionated Arch setup, for someone who wanted it to look right out of the box.
 - **2 still on Windows**, holding the line (for now).
-- **1 on a Mac**, who could not resist and now runs Fedora in a virtual machine anyway.
+- **1 on a Mac**, who has been running Fedora in a virtual machine since long before the rest of us switched.
 
 So that is seven of us on Linux as a daily driver, an eighth running it in a VM, and two holdouts we are slowly working on.
 
@@ -35,7 +35,7 @@ That is the quiet magic of it. We are all free to pick our own distribution, and
 
 ## The holdouts
 
-We will be honest: not everyone jumped. Two of us are still on Windows, and we are not going to pretend that is a crime. And yes, one of us is on a Mac, although even he keeps a Fedora virtual machine around, which we are choosing to read as a win.
+We will be honest: not everyone jumped. Two of us are still on Windows, and we are not going to pretend that is a crime. And yes, one of us is on a Mac, but he hardly counts as a holdout: he was running Fedora in a virtual machine long before the rest of us made the move.
 
 If you are one of our two holdouts reading this: the water is warm, and we already wrote the install script for you.
 
