@@ -57,6 +57,13 @@ for (const p of POSTS) {
   if (!fs.existsSync(md)) fail(`post "${p.slug}" has no markdown file at posts/${p.slug}.md`);
   else referenced.add(p.slug + ".md");
   if (p.cover && !fs.existsSync(path.join(root, p.cover))) fail(`post "${p.slug}" cover not found: ${p.cover}`);
+  // social preview image: link previews (LinkedIn, Twitter, WhatsApp) cannot use SVG,
+  // so each SVG cover should have a .jpg sibling for og:image. Warn if it is missing.
+  if (p.cover && /\.svg$/i.test(p.cover)) {
+    const jpg = p.cover.replace(/\.svg$/i, ".jpg");
+    if (!fs.existsSync(path.join(root, jpg)))
+      warn(`post "${p.slug}" has no social image ${jpg}; link previews will use the default cover`);
+  }
   // author avatar: local paths must exist (remote URLs are allowed)
   const av = authorOf(p).avatar;
   if (av && !isRemote(av) && !fs.existsSync(path.join(root, av)))
