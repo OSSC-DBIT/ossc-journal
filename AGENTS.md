@@ -81,6 +81,12 @@ There is nothing to install: no `npm install`, no lockfile. Use Node 18+.
   derived from it.
 - Keep the design system intact: use the CSS custom properties defined at the top
   of `style.css` rather than hard-coded colors.
+- **Social preview image.** Covers are SVG, which link previews (LinkedIn,
+  Twitter, WhatsApp) cannot render. Each cover needs a `.jpg` sibling of the same
+  name (1200x675), which the build uses for `og:image`. Render it once, for
+  example with ImageMagick:
+  `magick -background white -density 160 assets/img/covers/<name>.svg -resize 1200x675 -flatten -quality 86 -strip assets/img/covers/<name>.jpg`.
+  `check.mjs` warns when one is missing.
 
 ## What the build produces (SEO / AEO)
 

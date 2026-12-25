@@ -50,6 +50,16 @@ const esc = (s = "") =>
 const absUrl = (p) => BASE + "/" + String(p).replace(/^\//, "");
 const postUrl = (slug) => BASE + "/" + slug + ".html";
 const postHref = (slug) => slug + ".html";
+// Social cards (og:image / twitter:image) must be a raster image. LinkedIn,
+// Twitter, WhatsApp and most apps will not render an SVG and fall back to some
+// other image on the page (often the author avatar), so point them at the
+// committed .jpg sibling of the cover, with og-default.jpg as a safety net.
+const ogImageUrl = (p) => {
+  const jpg = String(p || SITE.ogImage).replace(/\.svg$/i, ".jpg");
+  if (fs.existsSync(path.join(ROOT, jpg))) return absUrl(jpg);
+  console.warn("  warning: no JPG for og:image (" + jpg + "); using og-default.jpg");
+  return absUrl("assets/img/og-default.jpg");
+};
 const stripTags = (s) => s.replace(/<[^>]*>/g, "");
 const slugify = (t) => t.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-");
 const fmtDate = (iso) =>
@@ -128,7 +138,7 @@ for (let i = 0; i < posts.length; i++) {
   const title = p.title;
   const desc = p.excerpt || SITE.description;
   const url = postUrl(p.slug);
-  const img = p.cover ? absUrl(p.cover) : absUrl(SITE.ogImage);
+  const img = ogImageUrl(p.cover);
   const read_ = p.read || Math.max(1, Math.round(wordCount(md) / 200));
 
   let out = postTemplate;
@@ -145,6 +155,10 @@ for (let i = 0; i < posts.length; i++) {
     `  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
     `  <meta property="og:url" content="${esc(url)}" />`,
     `  <meta property="og:site_name" content="${esc(SITE.journal)}" />`,
+    `  <meta property="og:image:type" content="image/jpeg" />`,
+    `  <meta property="og:image:width" content="1200" />`,
+    `  <meta property="og:image:height" content="675" />`,
+    `  <meta property="og:image:alt" content="${esc(title)}" />`,
     `  <meta property="article:published_time" content="${p.date}" />`,
     `  <meta property="article:author" content="${esc(who.name)}" />`,
     ...(p.tags || []).map((t) => `  <meta property="article:tag" content="${esc(t)}" />`),
@@ -243,6 +257,11 @@ for (let i = 0; i < posts.length; i++) {
 {
   let out = read("index.html");
 
+  // raster og:image, absolute URL (the template ships a relative SVG)
+  const homeOg = ogImageUrl(SITE.ogImage);
+  out = replaceOnce(out, '<meta property="og:image" content="assets/img/og-default.svg" />',
+    `<meta property="og:image" content="${esc(homeOg)}" />`);
+
   const card = (p) => {
     const chips = (p.tags || []).map((t) => `<span class="chip">${esc(t)}</span>`).join("");
     const who = authorOf(p).name;
@@ -282,6 +301,8 @@ for (let i = 0; i < posts.length; i++) {
     `  <meta name="robots" content="index, follow, max-image-preview:large" />`,
     `  <meta property="og:url" content="${esc(BASE + "/")}" />`,
     `  <meta property="og:site_name" content="${esc(SITE.journal)}" />`,
+    `  <meta property="og:image:type" content="image/jpeg" />`,
+    `  <meta name="twitter:image" content="${esc(homeOg)}" />`,
     headScripts.feed.trimEnd(),
     headScripts.manifest.trimEnd(),
     "  " + jsonLd({ "@context": "https://schema.org", "@type": "Organization", ...{ name: publisher.name, url: publisher.url, logo: publisher.logo, sameAs: publisher.sameAs } }),
