@@ -96,6 +96,17 @@ function authorOf(post) {
 */
 const POSTS = [
   {
+    slug: "club-moves-to-linux",
+    title: "Different Distros, One Desktop: How Our Club Moved to Linux",
+    date: "2026-12-25",
+    author: "Mithun Gowda B",
+    tags: ["linux", "hyprland", "community"],
+    excerpt:
+      "A month ago most of our ten core members quietly switched from Windows to Linux. Fedora, Kali, Arch, Omarchy: different distros, but one shared Hyprland desktop that makes every laptop feel the same.",
+    read: 5,
+    cover: "assets/img/covers/club-linux.jpg",
+  },
+  {
     slug: "routinoq-ossc-router",
     title: "routinoq: We Built a Wi-Fi Router in Rust on the Arduino UNO Q",
     date: "2026-12-23",
